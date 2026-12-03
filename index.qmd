@@ -179,23 +179,6 @@ State the aim in one breath: I am not going to give you the definition of AI, I 
 
 ---
 
-## Acknowledgements
-
-- **Leonardo Donando**
-- **Jonathan Florez Giraldo**
-- **Alex Kuznetsov**
-- **Delany Adom**
-- **Andrei Alain González Galeano**
-- **Pedro Domingos** — for *The Master Algorithm* and the five tribes
-
-*With gratitude for their contributions.*
-
-::: {.notes}
-Thank these five by name and say a warm sentence about what each contributed before moving on. Keep it brief and heartfelt — a moment of gratitude, not a list to rush through. Double-check the name spellings and pronunciations ahead of time.
-:::
-
----
-
 ## Four Threads
 
 - **Intelligence is Task Solving** by learning
@@ -428,59 +411,11 @@ $$\underset{\color{#f0a868}{\textbf{posterior}}}{\color{#f0a868}{P(\text{world} 
 ::::
 
 ::: {.notes}
-This is the keystone for the whole talk, and the Northoff slide that follows is its tissue-level picture. Friston's Free Energy Principle: the brain is not a passive recorder, it's a prediction machine constantly minimizing surprise between what it expects and what it senses. Don't derive the equation — just name it as Bayes' rule: the posterior belief about the world is the prior updated by sensory evidence. Plant the flag here: prediction is the common thread from cortex to transformer, and I'll cash this out in Section IV, with the transformer.
+This is the keystone for the whole talk. Friston's Free Energy Principle: the brain is not a passive recorder, it's a prediction machine constantly minimizing surprise between what it expects and what it senses. Don't derive the equation — just name it as Bayes' rule: the posterior belief about the world is the prior updated by sensory evidence. Plant the flag here: prediction is the common thread from cortex to transformer, and I'll cash this out in Section IV, with the transformer.
 
 Walk the loop once, left to right, and let the colours do the work — they match the equation underneath. Start with a prior: a broad, uncommitted belief about the world. Multiply by the likelihood, which is what the senses say. Out comes a posterior: the same belief, sharper. Then the move that matters, the dashed arrow: that posterior *becomes the next prior*, and the loop runs again. Note the two curves are the same claim drawn twice — the prior is a fat bump, the posterior a narrow spike. Perception isn't a snapshot; it's this loop, running continuously, all the way down.
 
 If someone asks why "free energy" rather than just Bayes: free energy is the quantity you minimise to make this loop tractable when the exact posterior is out of reach. Say that, then stop — the maths past that point is a lecture of its own.
-:::
-
----
-
-## Northoff: Intrinsic Timescales as Priors
-
-:::: {.columns}
-::: {.column style="width:46%; font-size:0.8em;"}
-- **Georg Northoff**: the brain has **intrinsic neural timescales**
-- Sensory cortex integrates **fast**; association cortex **slow**
-- Timescales **feed into each other** — a nested hierarchy
-- Slow scales act as **priors** for fast ones
-- Friston's loop, **built into the wiring**
-:::
-::: {.column width="54%"}
-<svg viewBox="0 0 280 200" width="100%" style="max-width:380px;border-radius:10px;background:#1c1c1c;display:block;margin:0 auto;" font-family="sans-serif" role="img" aria-label="Three stacked cortical layers with increasing intrinsic timescales: sensory cortex tens of milliseconds at the bottom, association cortex hundreds of milliseconds in the middle, prefrontal and default-mode regions seconds at the top. Teal arrows carry sensory evidence upward; blue arrows carry slow priors downward.">
-<defs>
-<marker id="nt-up" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#63b3a6"/></marker>
-<marker id="nt-dn" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7aa0e0"/></marker>
-</defs>
-<rect x="30" y="14" width="200" height="40" rx="6" fill="#2b2f36" stroke="#f0a868"/>
-<text x="130" y="31" fill="#f0a868" font-size="11" text-anchor="middle">Prefrontal / default-mode</text>
-<text x="130" y="46" fill="#b9bdc6" font-size="9" text-anchor="middle">seconds · slow window</text>
-<rect x="60" y="76" width="140" height="40" rx="6" fill="#2b2f36" stroke="#f0a868"/>
-<text x="130" y="93" fill="#f0a868" font-size="11" text-anchor="middle">Association cortex</text>
-<text x="130" y="108" fill="#b9bdc6" font-size="9" text-anchor="middle">~100s of ms</text>
-<rect x="90" y="138" width="80" height="40" rx="6" fill="#2b2f36" stroke="#f0a868"/>
-<text x="130" y="155" fill="#f0a868" font-size="11" text-anchor="middle">Sensory cortex</text>
-<text x="130" y="170" fill="#b9bdc6" font-size="9" text-anchor="middle">~10s of ms</text>
-<line x1="112" y1="136" x2="112" y2="120" stroke="#63b3a6" stroke-width="1.6" marker-end="url(#nt-up)"/>
-<line x1="112" y1="74" x2="112" y2="58" stroke="#63b3a6" stroke-width="1.6" marker-end="url(#nt-up)"/>
-<line x1="148" y1="58" x2="148" y2="74" stroke="#7aa0e0" stroke-width="1.6" marker-end="url(#nt-dn)"/>
-<line x1="148" y1="120" x2="148" y2="136" stroke="#7aa0e0" stroke-width="1.6" marker-end="url(#nt-dn)"/>
-<text x="238" y="100" fill="#7aa0e0" font-size="9" text-anchor="start">priors ↓</text>
-<text x="238" y="112" fill="#63b3a6" font-size="9" text-anchor="start">evidence ↑</text>
-<text x="140" y="194" fill="#8b919a" font-size="8" text-anchor="middle">schematic — timescales are relative, not fixed values</text>
-</svg>
-:::
-::::
-
-::: {.notes}
-This sits just after Friston on purpose: the Bayes slide gave the audience the abstract loop, and this gives them a physical picture of what a "prior" might be in tissue — the brain already doing it. Say the name correctly — Georg Northoff.
-
-The core idea: every region has its own intrinsic timescale, meaning how long its activity stays correlated with itself — how long it holds on to its past. Sensory areas forget in tens of milliseconds, which suits rapidly changing input. Association and prefrontal areas hold on for seconds. Measure it with the autocorrelation window of the resting signal; Murray and colleagues showed the hierarchy in 2014, and Northoff's group has pushed it into a theory of how the brain handles time and input, the temporo-spatial theory of consciousness.
-
-Then make the Friston link, and hedge it: this is my reading, not a settled result. A slow region changes little while a fast region updates constantly, so the slow one is effectively a standing expectation that the fast one is read against — a prior. Evidence flows up, priors flow down, and each timescale feeds the next. Say plainly that the timescales are relative and vary with state and task; the diagram is a schematic, not a measurement.
-
-The one line: the brain doesn't just hold priors, it is built from them — different clocks, nested, each predicting the one beneath it.
 :::
 
 ---
@@ -1560,7 +1495,24 @@ Handle with humility — say out loud that this is outside my expertise, because
 - The open gaps — reasoning, memory, grounding, alignment — are the agenda
 
 ::: {.notes}
-The recap — tie the spine threads together one last time so they leave with them. "AI" is ambiguous and today means LLMs; minds run on prediction, from octopus to cortex to transformer; human intelligence is the ML task list written first in biology. Then land the fourth bullet as the handoff: the open gaps aren't failures of the field, they're the research agenda — reasoning, memory, grounding, alignment. Slow down; this is the last content slide — let the fourth bullet be the closing line, then click once to the Thank You slide and open the floor there.
+The recap — tie the spine threads together one last time so they leave with them. "AI" is ambiguous and today means LLMs; minds run on prediction, from octopus to cortex to transformer; human intelligence is the ML task list written first in biology. Then land the fourth bullet as the handoff: the open gaps aren't failures of the field, they're the research agenda — reasoning, memory, grounding, alignment. Slow down; this is the last content slide — let the fourth bullet be the closing line, then click to the Acknowledgements, and open the floor on the Thank You slide after it.
+:::
+
+---
+
+## Acknowledgements
+
+- **Leonardo Donando**
+- **Jonathan Florez Giraldo**
+- **Alex Kuznetsov**
+- **Delany Adom**
+- **Andrei Alain González Galeano**
+- **Pedro Domingos** — for *The Master Algorithm* and the five tribes
+
+*With gratitude for their contributions.*
+
+::: {.notes}
+This comes after Key Takeaways, as the talk closes: thank the five contributors by name and say a warm sentence about what each contributed, then a separate word of thanks to Pedro Domingos, whose *The Master Algorithm* gave the talk its five tribes; then click to Thank You for the room and the questions. Keep it brief and heartfelt — a moment of gratitude, not a list to rush through. Double-check the name spellings and pronunciations ahead of time.
 :::
 
 ---
@@ -1575,7 +1527,7 @@ The recap — tie the spine threads together one last time so they leave with th
 [project-delphi.github.io/ai-past-present-future-talk](https://project-delphi.github.io/ai-past-present-future-talk/){style="font-size:0.4em;opacity:0.55;"}
 
 ::: {.notes}
-This is where you thank people and open the floor — the only place; the Discussion slide at the very end is a fallback, not a second ending. Say thank you plainly — to the hosts, to the committee, and to the room for staying with a long argument — then ask for questions and wait; count to ten in silence if you have to, the first question is always the slowest. Leave this slide up through the questions: the QR and the short link are there so anyone can find the deck, the references and the image credits afterwards. Read the link out once — "tinyurl dot com slash AI dash past" — for anyone without a camera handy. If the questions dry up early, jump to the Discussion slide for its prompt.
+This is where you thank the room and open the floor — the contributors were thanked on the slide before; the Discussion slide at the very end is a fallback, not a second ending. Say thank you plainly — to the hosts, to the committee, and to the room for staying with a long argument — then ask for questions and wait; count to ten in silence if you have to, the first question is always the slowest. Leave this slide up through the questions: the QR and the short link are there so anyone can find the deck, the references and the image credits afterwards. Read the link out once — "tinyurl dot com slash AI dash past" — for anyone without a camera handy. If the questions dry up early, jump to the Discussion slide for its prompt.
 :::
 
 ---
@@ -1588,8 +1540,6 @@ This is where you thank people and open the floor — the only place; the Discus
 - Russell, S. & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach* (4th ed.)
 - Kahneman, D. (2011). *Thinking, Fast and Slow*.
 - Friston, K. (2010). The free-energy principle: a unified brain theory? *Nature Reviews Neuroscience*.
-- Murray, J. et al. (2014). A hierarchy of intrinsic timescales across primate cortex. *Nature Neuroscience*.
-- Northoff, G. & Huang, Z. (2017). How do the brain's time and space mediate consciousness and its different dimensions? *Neurosci. Biobehav. Rev.*
 
 ---
 
