@@ -924,6 +924,30 @@ The 3D scene is the idea in miniature: every point is stored with three coordina
 
 ---
 
+## Symmetry Is Compression
+
+- A genome is a **short program** for a very large body
+- **Symmetry** is cheap: specify one part, then **repeat** it
+- Evolution is **biased toward simple, symmetric** forms — short programs are easier to stumble on
+
+<div style="display:flex;gap:0.6em;justify-content:center;margin-top:0.5em;">
+<figure style="margin:0;text-align:center;"><img src="images/symmetry-butterfly.jpg" alt="Peacock butterfly, wings open, left and right wings mirror images" style="height:230px;border-radius:10px;display:block;"/><figcaption style="font-size:0.38em;opacity:.7;margin-top:0.3em;"><b>Mirror</b> — one wing, reflected</figcaption></figure>
+<figure style="margin:0;text-align:center;"><img src="images/symmetry-starfish.jpg" alt="Orange starfish with five identical arms" style="height:230px;border-radius:10px;display:block;"/><figcaption style="font-size:0.38em;opacity:.7;margin-top:0.3em;"><b>Radial</b> — one arm, five times</figcaption></figure>
+<figure style="margin:0;text-align:center;"><img src="images/symmetry-romanesco.jpg" alt="Romanesco broccoli, spiral cones built from smaller copies of themselves" style="height:230px;border-radius:10px;display:block;"/><figcaption style="font-size:0.38em;opacity:.7;margin-top:0.3em;"><b>Self-similar</b> — one rule, every scale</figcaption></figure>
+</div>
+
+::: {.notes}
+This is the "genes" bullet from the last slide made visible. Start with the bottleneck, because it does the work: the human genome is about 750 megabytes, yet it builds a body of tens of trillions of cells and a brain with on the order of a hundred trillion synapses. It cannot spell that out cell by cell — it has to store rules and let development run them. Zador calls this the genomic bottleneck, and it is a compression constraint in exactly the sense of the previous slide.
+
+Then walk the three photos left to right, one sentence each: the butterfly is "build one wing, mirror it"; the starfish is "build one arm, repeat it five times"; the Romanesco is "build a cone out of smaller cones", the same rule at every scale. Each is a short program with a big output.
+
+Hedge the causal claim — this is the one place a biologist will push. Symmetry also earns its keep functionally: bilateral bodies swim and run straight, and symmetric faces and wings are honest signals to mates. The compression argument is the extra piece: Johnston and colleagues (PNAS, 2022) showed that random mutation lands on simple, symmetric outcomes far more often than complex ones, in protein complexes and RNA shapes, before selection has had its say. So say "biased toward", not "caused by". If someone raises snowflakes, concede happily: physics gives symmetry for free too, and evolution borrows it.
+
+The line to land: nature is symmetric partly because the genome can't afford not to be — symmetry is what compression looks like when you can see it.
+:::
+
+---
+
 ## IV. Generative AI & LLMs {.section-divider}
 
 ---
@@ -1613,10 +1637,19 @@ This is where you thank people and open the floor — the only place; the Discus
 
 ---
 
+## Key References VI
+
+*Compression in biology*
+
+- Zador, A. (2019). A critique of pure learning and what artificial neural networks can learn from animal brains. *Nature Communications*.
+- Johnston, I. et al. (2022). Symmetry and simplicity spontaneously emerge from the algorithmic nature of evolution. *PNAS*.
+
+---
+
 ## Image Credits
 
 :::: {.columns}
-::: {.column style="width:50%; font-size:0.42em; opacity:0.75; line-height:1.32;"}
+::: {.column style="width:50%; font-size:0.4em; opacity:0.75; line-height:1.25;"}
 - Bonobo — natataek, CC BY-SA 3.0
 - Octopus — Diego Delso, CC BY-SA 4.0
 - L. Messi goal clip (Getafe, 2007) — broadcast footage, rights holder unidentified
@@ -1639,8 +1672,11 @@ This is where you thank people and open the floor — the only place; the Discus
 - Early human migrations map — Dbachmann, CC BY-SA 4.0
 - Acheulean handaxe (Saint-Acheul) — Didier Descouens, CC BY-SA 4.0
 :::
-::: {.column style="width:50%; font-size:0.42em; opacity:0.75; line-height:1.32;"}
+::: {.column style="width:50%; font-size:0.4em; opacity:0.75; line-height:1.25;"}
 - Map boundaries — Natural Earth, public domain
+- Peacock butterfly (cropped) — Charles J. Sharp, CC BY-SA 3.0
+- Starfish (cropped) — Paul Shaffner, CC BY 2.0
+- Romanesco broccoli (cropped) — Ivar Leidus, CC BY-SA 4.0
 - J. Holland, V. Vapnik, J. Tenenbaum, K. Friston — no free licence identified; used under fair dealing for education
 - Portrait with sculpture — personal photograph, used with permission
 - Attention animation — BertViz, via comet.com
