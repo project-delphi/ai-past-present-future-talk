@@ -1558,24 +1558,7 @@ Handle with humility — say out loud that this is outside my expertise, because
 - The open gaps — reasoning, memory, grounding, alignment — are the agenda
 
 ::: {.notes}
-The recap — tie the spine threads together one last time so they leave with them. "AI" is ambiguous and today means LLMs; minds run on prediction, from octopus to cortex to transformer; human intelligence is the ML task list written first in biology. Then land the fourth bullet as the handoff: the open gaps aren't failures of the field, they're the research agenda — reasoning, memory, grounding, alignment. Slow down; this is the last content slide — let the fourth bullet be the closing line, then click to the Acknowledgements, and open the floor on the Thank You slide after it.
-:::
-
----
-
-## Acknowledgements
-
-- **Leonardo Donando**
-- **Jonathan Florez Giraldo**
-- **Alex Kuznetsov**
-- **Delany Adom**
-- **Andrei Alain González Galeano**
-- **Pedro Domingos** — for *The Master Algorithm* and the five tribes
-
-*With gratitude for their contributions.*
-
-::: {.notes}
-This comes after Key Takeaways, as the talk closes: thank the five contributors by name and say a warm sentence about what each contributed, then a separate word of thanks to Pedro Domingos, whose *The Master Algorithm* gave the talk its five tribes; then click to Thank You for the room and the questions. Keep it brief and heartfelt — a moment of gratitude, not a list to rush through. Double-check the name spellings and pronunciations ahead of time.
+The recap — tie the spine threads together one last time so they leave with them. "AI" is ambiguous and today means LLMs; minds run on prediction, from octopus to cortex to transformer; human intelligence is the ML task list written first in biology. Then land the fourth bullet as the handoff: the open gaps aren't failures of the field, they're the research agenda — reasoning, memory, grounding, alignment. Slow down; this is the last content slide — let the fourth bullet be the closing line, then click to Thank You and open the floor.
 :::
 
 ---
@@ -1590,7 +1573,7 @@ This comes after Key Takeaways, as the talk closes: thank the five contributors 
 [project-delphi.github.io/ai-past-present-future-talk](https://project-delphi.github.io/ai-past-present-future-talk/){style="font-size:0.4em;opacity:0.55;"}
 
 ::: {.notes}
-This is where you thank the room and open the floor — the contributors were thanked on the slide before; the Discussion slide at the very end is a fallback, not a second ending. Say thank you plainly — to the hosts, to the committee, and to the room for staying with a long argument — then ask for questions and wait; count to ten in silence if you have to, the first question is always the slowest. Leave this slide up through the questions: the QR and the short link are there so anyone can find the deck, the references and the image credits afterwards. Read the link out once — "tinyurl dot com slash AI dash past" — for anyone without a camera handy. If the questions dry up early, jump to the Discussion slide for its prompt.
+This is where you thank the room and open the floor; the Discussion slide at the very end is a fallback, not a second ending. Say thank you plainly — to the hosts, to the committee, and to the room for staying with a long argument — then ask for questions and wait; count to ten in silence if you have to, the first question is always the slowest. Leave this slide up through the questions: the QR and the short link are there so anyone can find the deck, the references and the image credits afterwards. Read the link out once — "tinyurl dot com slash AI dash past" — for anyone without a camera handy. If the questions dry up early, jump to the Discussion slide for its prompt.
 :::
 
 ---
