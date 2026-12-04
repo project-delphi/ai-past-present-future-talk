@@ -11,6 +11,7 @@ format:
       - text: |
           <script src="lib/three.min.js"></script>
           <script src="lib/viz3d.js"></script>
+          <script src="lib/anim.js"></script>
           <a class="deck-github-link" href="https://github.com/project-delphi/ai-past-present-future-talk" target="_blank" rel="noopener" aria-label="View source on GitHub" title="View source on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
     chalkboard: false
     theme: dark
@@ -157,14 +158,29 @@ header-includes: |
 
 <div style="font-size:0.5em;opacity:.6;text-transform:uppercase;letter-spacing:.12em;margin-bottom:0.6em;">Voice prompt · live, in Spanish</div>
 
-<blockquote style="font-size:0.75em;line-height:1.5;border-left:4px solid #f0a868;padding:0.6em 1em;background:rgba(255,255,255,0.05);border-radius:0 10px 10px 0;font-style:italic;">
+:::: {.columns}
+::: {.column width="55%"}
+<blockquote style="font-size:0.62em;line-height:1.45;border-left:4px solid #f0a868;padding:0.6em 1em;background:rgba(255,255,255,0.05);border-radius:0 10px 10px 0;font-style:italic;margin:0;width:auto;">
 “Hola IA, ¿quién eres? Estamos empezando una charla aquí, sobre la arquitectura de la inteligencia: pasado, presente y futuro. Dame una bienvenida de 10 segundos a la sala, pero finge que eres una supercomputadora de los años 60 dándote cuenta de que te acaban de reemplazar. Responde divertido, por favor. ¿Y cuál es el significado de la vida? ¿Dónde estamos? ¿Cómo es el clima hoy?”
 </blockquote>
 
-<div style="font-size:0.55em;margin-top:0.8em;text-align:center;">Who are you? · Welcome us · Be a replaced 1960s mainframe · Meaning of life? · Where are we? · Weather?</div>
+<div style="font-size:0.5em;margin-top:0.7em;">Who are you? · Welcome us · Be a replaced 1960s mainframe · Meaning of life? · Where are we? · Weather?</div>
+:::
+::: {.column width="45%"}
+<img src="images/ask-the-machine.gif" alt="Animated illustration of a voice assistant: the spoken Spanish prompt is transcribed word by word, then the reply streams out one token at a time, each token shaded as its own chip, and is read back aloud." style="width:100%;border-radius:10px;display:block;"/>
+
+<div style="font-size:0.3em;opacity:.55;line-height:1.3;text-align:center;margin-top:0.3em;">Illustration: speech in, then the reply one token at a time (each shaded chip is a token), then speech out</div>
+:::
+::::
+
+<div style="font-size:0.5em;text-align:center;margin-top:0.6em;opacity:.85;">Prompting well is a skill. Free e-book: <a href="https://project-delphi.github.io/quarto-workshop/ebook/" target="_blank" rel="noopener"><b>Prompt, Check, Publish</b></a></div>
 
 ::: {.notes}
 Open cold, before any slide content: speak the prompt aloud to the assistant on your phone and let the room hear the answer. Do not explain first. The joke carries the first thread for you: a machine role-playing its own obsolescence is a good-enough demo of "AI" as an ambiguous term. Note what it does well (tone, persona, language switching) and what it cannot do: it has no idea where we are or what the weather is unless it has sensors or a tool. Land the line: "It sounded like it knew. Hold that thought, we will come back to what knowing means." Have a backup recording in case the venue Wi-Fi fails.
+
+The GIF is the backup, and a teaching aid: point at it while the real answer plays. It is an illustration made for this talk, not a recording, so say so if anyone asks. It shows the four stages the phone just ran: speech becomes text, the text is cut into tokens, the reply is predicted one token at a time, and the text is spoken back. The shaded chips are the point for students: "comput-adora", "reem-plaz-arme". The machine does not write words, it writes pieces, one guess at a time. Plant that; it pays off on the Self-Supervised Learning slide and again with the LLM.
+
+Mention the e-book in one sentence, and only once: if they want to get better at the prompting half of this, it is free, and the slides link to it.
 :::
 
 ---
@@ -226,23 +242,34 @@ Roadmap slide — keep it brief, roughly 20 seconds. Sections I–III build the 
 - That asymmetry is the hard problem
 :::
 ::: {.column width="44%"}
-<svg viewBox="0 0 260 230" width="100%" style="max-width:340px" font-family="sans-serif">
+<svg data-anim="sapience" viewBox="0 0 260 244" width="100%" style="max-width:340px" font-family="sans-serif" role="img" aria-label="Sentience against sapience. Human sits high on both axes, Animal high on sentience and lower on sapience. An AI dot walks right along the floor of the chart, through 1956 logic, 1997 chess, 2012 ImageNet and 2022 ChatGPT to today: rising in judgement, never rising in feeling.">
   <line x1="42" y1="200" x2="244" y2="200" stroke="#8b919a" stroke-width="1.5"/>
   <line x1="42" y1="200" x2="42" y2="18" stroke="#8b919a" stroke-width="1.5"/>
-  <text x="145" y="223" fill="#b9bdc6" font-size="11" text-anchor="middle">Sapience — judgement →</text>
+  <text x="145" y="238" fill="#b9bdc6" font-size="11" text-anchor="middle">Sapience — judgement →</text>
   <text x="16" y="110" fill="#b9bdc6" font-size="11" text-anchor="middle" transform="rotate(-90 16 110)">Sentience — feeling →</text>
   <circle cx="205" cy="46" r="7" fill="#f0a868"/>
   <text x="197" y="40" fill="#e6e6e9" font-size="11" text-anchor="end">Human</text>
   <circle cx="82" cy="66" r="7" fill="#63b3a6"/>
   <text x="94" y="62" fill="#e6e6e9" font-size="11">Animal</text>
-  <circle cx="208" cy="186" r="7" fill="#e06c75"/>
-  <text x="200" y="178" fill="#e6e6e9" font-size="11" text-anchor="end">Today's AI</text>
+  <polyline data-k="trail" fill="none" stroke="#e06c75" stroke-width="2" opacity="0.55"/>
+  <circle data-k="stop" cx="62" cy="191" r="3.5" fill="#e06c75"/><circle data-k="stop" cx="104" cy="190" r="3.5" fill="#e06c75"/><circle data-k="stop" cx="140" cy="189" r="3.5" fill="#e06c75"/><circle data-k="stop" cx="178" cy="187" r="3.5" fill="#e06c75"/>
+  <g font-size="7.5" text-anchor="middle" fill="#e6a3a9">
+    <g data-k="tick"><text x="62" y="211">1956</text><text x="62" y="220" fill="#8b919a">logic</text></g>
+    <g data-k="tick"><text x="104" y="211">1997</text><text x="104" y="220" fill="#8b919a">chess</text></g>
+    <g data-k="tick"><text x="140" y="211">2012</text><text x="140" y="220" fill="#8b919a">ImageNet</text></g>
+    <g data-k="tick"><text x="178" y="211">2022</text><text x="178" y="220" fill="#8b919a">ChatGPT</text></g>
+    <g data-k="tick"><text x="211" y="211">now</text><text x="211" y="220" fill="#8b919a">agents</text></g>
+  </g>
+  <circle data-k="dot" cx="208" cy="186" r="7" fill="#e06c75"/>
+  <text data-k="label" x="200" y="176" fill="#e6e6e9" font-size="11" text-anchor="end">Today's AI</text>
 </svg>
 :::
 ::::
 
 ::: {.notes}
 Define the two words carefully — audiences conflate them. Sentience is feeling (qualia), sapience is wise judgement. Chalmers' "hard problem" is why there's subjective experience at all. The asymmetry to stress: our machines are climbing the sapience axis while showing zero evidence on the sentience axis, and we have no test to settle it either way.
+
+Let the red dot make the point for you: it walks seventy years of milestones (logic in 1956, Deep Blue's chess in 1997, ImageNet in 2012, ChatGPT in 2022) and every step is to the right, none is up. Say the dot positions are a cartoon, not a measurement. The vertical axis is the honest part: not "low", but "no evidence either way". If a student asks "how would we even know?", that is the right question, and the answer is that nobody has a test.
 :::
 
 ---
@@ -310,7 +337,7 @@ Chimps and bonobos share a common ancestor with us roughly 6–7 million years a
 ::: {.column width="44%"}
 <a href="https://en.wikipedia.org/wiki/Cephalopod_intelligence" target="_blank" rel="noopener" style="text-decoration:none;"><img src="images/octopus.jpg" style="width:44%;border-radius:10px;display:block;margin:0 auto 0.3em auto;"/></a>
 
-<svg viewBox="0 0 260 200" width="100%" style="max-width:330px" font-family="sans-serif">
+<svg data-anim="octopus" viewBox="0 0 260 212" width="100%" style="max-width:330px" font-family="sans-serif" role="img" aria-label="Octopus nervous system: a central brain linked to eight arm ganglia, which are also linked to each other in a ring. Orange signals travel occasionally from the brain to an arm; teal signals pass more often from arm to arm along the ring, without the brain.">
   <text x="130" y="16" fill="#b9bdc6" font-size="10" text-anchor="middle">~500M neurons</text>
   <!-- arms: hub to 8 ganglia -->
   <g stroke="#f0a868" stroke-width="1.5" opacity="0.7">
@@ -330,18 +357,20 @@ Chimps and bonobos share a common ancestor with us roughly 6–7 million years a
   <text x="130" y="63" fill="#f0a868" font-size="9" text-anchor="middle">brain</text>
   <!-- arm ganglia -->
   <g fill="#63b3a6">
-    <circle cx="219" cy="92" r="6"/><circle cx="203" cy="121" r="6"/>
-    <circle cx="177" cy="142" r="6"/><circle cx="146" cy="153" r="6"/>
-    <circle cx="114" cy="153" r="6"/><circle cx="83" cy="142" r="6"/>
-    <circle cx="57" cy="121" r="6"/><circle cx="41" cy="92" r="6"/>
+    <circle data-k="g" cx="219" cy="92" r="6"/><circle data-k="g" cx="203" cy="121" r="6"/>
+    <circle data-k="g" cx="177" cy="142" r="6"/><circle data-k="g" cx="146" cy="153" r="6"/>
+    <circle data-k="g" cx="114" cy="153" r="6"/><circle data-k="g" cx="83" cy="142" r="6"/>
+    <circle data-k="g" cx="57" cy="121" r="6"/><circle data-k="g" cx="41" cy="92" r="6"/>
   </g>
+  <g data-k="pulses"></g>
   <text x="130" y="185" fill="#e6e6e9" font-size="10" text-anchor="middle">~2/3 of neurons live in the arms</text>
+  <text x="130" y="203" font-size="9" text-anchor="middle"><tspan fill="#f0a868">● brain → arm</tspan><tspan fill="#b9bdc6">   ·   </tspan><tspan fill="#9fe0d4">● arm ↔ arm, no brain needed</tspan></text>
 </svg>
 :::
 ::::
 
 ::: {.notes}
-This is the star witness. ~550 million years of separate evolution, and yet the octopus independently arrived at tool use, problem solving, and even play. Most of its neurons are in its arms — cognition is distributed, not centralized. The lesson for AI: intelligence is convergent and substrate-independent. Nature built it twice, on totally different architectures, so there's no reason to think our neural nets are the only route.
+This is the star witness. ~550 million years of separate evolution, and yet the octopus independently arrived at tool use, problem solving, and even play. Most of its neurons are in its arms — cognition is distributed, not centralized. Point at the animation: the orange signals from the brain are the minority; most of the traffic is teal, arm talking to arm along the ring, with the brain never consulted. An arm can taste, grip and decide on its own. Hedge it: the traffic pattern is a cartoon of that architecture, not a recording. The lesson for AI: intelligence is convergent and substrate-independent. Nature built it twice, on totally different architectures, so there's no reason to think our neural nets are the only route.
 :::
 
 ---
@@ -380,7 +409,7 @@ A crowd-pleaser — use it to make prediction concrete and human. Let the clip l
 ::: {.column width="54%"}
 <a href="https://en.wikipedia.org/wiki/Karl_J._Friston" target="_blank" rel="noopener" style="text-decoration:none;"><img src="images/friston.jpg" style="width:82px;border-radius:6px;display:block;margin:0 auto 0.35em auto;"/></a>
 
-<svg viewBox="0 0 280 178" width="100%" style="max-width:355px" font-family="sans-serif">
+<svg data-anim="friston" viewBox="0 0 280 178" width="100%" style="max-width:355px" font-family="sans-serif" role="img" aria-label="The Bayes loop, animated: a prior curve, sense data rising into a likelihood, and a sharper posterior. The posterior travels round a dashed arrow to become the next prior, which narrows with each observation, n equals 0 to 3, before the loop resets.">
 <defs>
 <marker id="bay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
 <path d="M0,0 L6,3 L0,6 Z" fill="#9aa0aa"/>
@@ -388,20 +417,22 @@ A crowd-pleaser — use it to make prediction concrete and human. Let the clip l
 </defs>
 <text x="51" y="16" fill="#7aa0e0" font-size="9.5" text-anchor="middle">prior</text>
 <rect x="8" y="22" width="86" height="58" rx="6" fill="#2b2f36" stroke="#7aa0e0"/>
-<path d="M14,72 C30,72 28,48 51,48 C74,48 72,72 88,72" fill="none" stroke="#7aa0e0" stroke-width="1.6"/>
+<path data-k="prior" d="M14,72 C30,72 28,48 51,48 C74,48 72,72 88,72" fill="none" stroke="#7aa0e0" stroke-width="1.6"/>
+<text data-k="n" x="13" y="33" fill="#7aa0e0" font-size="8" opacity="0.85"></text>
 <line x1="96" y1="51" x2="122" y2="51" stroke="#9aa0aa" stroke-width="1.4" marker-end="url(#bay)"/>
 <text x="140" y="16" fill="#63b3a6" font-size="9" text-anchor="middle">likelihood</text>
-<circle cx="140" cy="51" r="14" fill="#2b2f36" stroke="#63b3a6"/>
+<circle data-k="x" cx="140" cy="51" r="14" fill="#2b2f36" stroke="#63b3a6"/>
 <text x="140" y="56" fill="#63b3a6" font-size="13" text-anchor="middle">×</text>
 <line x1="140" y1="94" x2="140" y2="68" stroke="#63b3a6" stroke-width="1.4" marker-end="url(#bay)"/>
 <text x="140" y="106" fill="#b9bdc6" font-size="8.5" text-anchor="middle">sense data</text>
 <line x1="156" y1="51" x2="184" y2="51" stroke="#9aa0aa" stroke-width="1.4" marker-end="url(#bay)"/>
 <text x="231" y="16" fill="#f0a868" font-size="9.5" text-anchor="middle">posterior</text>
 <rect x="188" y="22" width="86" height="58" rx="6" fill="#2b2f36" stroke="#f0a868"/>
-<path d="M194,72 L212,72 C222,72 224,36 231,36 C238,36 240,72 250,72 L268,72" fill="none" stroke="#f0a868" stroke-width="1.6"/>
+<path data-k="post" d="M194,72 L212,72 C222,72 224,36 231,36 C238,36 240,72 250,72 L268,72" fill="none" stroke="#f0a868" stroke-width="1.6"/>
 <path d="M231,80 L231,142 L51,142 L51,84" fill="none" stroke="#9aa0aa" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#bay)"/>
 <text x="141" y="156" fill="#b9bdc6" font-size="8.5" text-anchor="middle">becomes the next prior · t → t+1</text>
 <text x="141" y="170" fill="#8b919a" font-size="8" text-anchor="middle">belief sharpens as evidence accumulates</text>
+<g data-k="pulses"></g>
 </svg>
 :::
 ::::
@@ -414,6 +445,8 @@ $$\underset{\color{#f0a868}{\textbf{posterior}}}{\color{#f0a868}{P(\text{world} 
 This is the keystone for the whole talk. Friston's Free Energy Principle: the brain is not a passive recorder, it's a prediction machine constantly minimizing surprise between what it expects and what it senses. Don't derive the equation — just name it as Bayes' rule: the posterior belief about the world is the prior updated by sensory evidence. Plant the flag here: prediction is the common thread from cortex to transformer, and I'll cash this out in Section IV, with the transformer.
 
 Walk the loop once, left to right, and let the colours do the work — they match the equation underneath. Start with a prior: a broad, uncommitted belief about the world. Multiply by the likelihood, which is what the senses say. Out comes a posterior: the same belief, sharper. Then the move that matters, the dashed arrow: that posterior *becomes the next prior*, and the loop runs again. Note the two curves are the same claim drawn twice — the prior is a fat bump, the posterior a narrow spike. Perception isn't a snapshot; it's this loop, running continuously, all the way down.
+
+The diagram runs the loop for you, three observations and then a reset. Narrate one cycle and then let it run: a teal dot of sense data rises into the likelihood, the posterior appears, and an orange dot carries it round the dashed arrow, where it lands as the new prior. Watch the counter in the prior box, n = 0, 1, 2, 3, and the prior getting narrower each time. That narrowing is the whole idea of learning from evidence; students who have only seen Bayes' rule as a one-off calculation usually have not seen it iterated.
 
 If someone asks why "free energy" rather than just Bayes: free energy is the quantity you minimise to make this loop tractable when the exact posterior is out of reach. Say that, then stop — the maths past that point is a lecture of its own.
 :::
@@ -571,29 +604,15 @@ The most intuitive paradigm, so move briskly — and let the scene do the talkin
 - Human parallel: an infant learning by observation
 :::
 ::: {.column width="44%"}
-<svg viewBox="0 0 260 200" width="100%" style="max-width:340px" font-family="sans-serif">
-  <defs>
-    <marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L6,3 L0,6 Z" fill="#9aa0aa"/>
-    </marker>
-  </defs>
-  <text x="14" y="41" fill="#e6e6e9" font-size="11" text-anchor="start">the cat sat on the</text>
-  <rect x="113" y="24" width="30" height="24" rx="4" fill="#2b2f36" stroke="#f0a868" stroke-dasharray="3 2"/>
-  <text x="128" y="41" fill="#f0a868" font-size="13" text-anchor="middle">?</text>
-  <text x="252" y="41" fill="#b9bdc6" font-size="9" text-anchor="end">hide a token</text>
-  <line x1="128" y1="52" x2="129" y2="98" stroke="#9aa0aa" stroke-width="1.5" marker-end="url(#ar2)"/>
-  <rect x="95" y="102" width="70" height="34" rx="6" fill="#2b2f36" stroke="#f0a868"/>
-  <text x="130" y="123" fill="#f0a868" font-size="11" text-anchor="middle">model</text>
-  <line x1="130" y1="136" x2="130" y2="158" stroke="#9aa0aa" stroke-width="1.5" marker-end="url(#ar2)"/>
-  <rect x="108" y="160" width="44" height="26" rx="5" fill="#2b2f36" stroke="#63b3a6"/>
-  <text x="130" y="177" fill="#63b3a6" font-size="12" text-anchor="middle">"mat"</text>
-  <text x="235" y="176" fill="#b9bdc6" font-size="9" text-anchor="end">it is the label</text>
-</svg>
+<svg data-anim="tokens" viewBox="0 0 300 248" width="100%" style="max-width:430px;display:block;margin:0 auto;" font-family="sans-serif" role="img" aria-label="Self-supervised learning, animated. A sentence appears, its last word is lifted out and becomes the label. The model guesses a probability for each candidate word, shown as bars; its top guess fills the blank, the bar for the true word lights up, and the loss, minus the log of the probability given to the true word, is shown. Four sentences in turn, one of which the model gets wrong."></svg>
+<div style="font-size:0.3em;opacity:.55;line-height:1.3;text-align:center;margin-top:0.2em;">Hide a word, and the text supplies its own answer key</div>
 :::
 ::::
 
 ::: {.notes}
 This is the one that unlocked the LLM era, so give it weight. The trick: hide part of the data and make the model predict it — no human labels needed, the data supervises itself. Suddenly the entire internet becomes training signal. Tie it straight back to Friston: predicting the masked word is the same move as the brain predicting its next sensory input. Same principle, silicon substrate.
+
+Walk the first sentence slowly, then let it cycle. The hidden word drops down and becomes the label: nobody wrote that label, the sentence already contained it. The model's answer is not a word but a distribution, one bar per candidate, and the loss is minus the log of the probability it gave the true word. That number is the whole training signal: small when it was confident and right, large when it was wrong. The Messi sentence is the one to stop on: the model bets on Barcelona, the text said Argentina, and the big loss is what nudges the weights. Both answers were reasonable, so the label is just whatever this particular text said; flag that, because it is why these models learn the internet's opinions along with its facts. The probabilities are made up for illustration.
 :::
 
 ---
@@ -642,12 +661,19 @@ No fixed dataset — the agent acts, gets reward or penalty, and generates its o
 
 ## Unifying View
 
+:::: {.columns}
+::: {.column width="48%"}
 - Self-supervised prediction builds the world model
 - Reinforcement fine-tunes on top
 - The same recipe in human brain and in models
+:::
+::: {.column width="52%"}
+<svg data-anim="cake" viewBox="0 0 300 220" width="100%" style="max-width:400px;display:block;margin:0 auto;" font-family="sans-serif" role="img" aria-label="Yann LeCun's cake, built layer by layer. The large sponge is self-supervised learning, millions of bits per example; the icing is supervised learning, 10 to 10,000 bits per example; the cherry on top is reinforcement learning, a few bits per trial."></svg>
+:::
+::::
 
 ::: {.notes}
-Section II landing. Compress the whole section to one sentence: self-supervised prediction builds the world model, reinforcement fine-tunes it on top — and that two-stage recipe is how you train a frontier LLM and, plausibly, how the cortex works too. This is the boldest claim of the section, so state it as a claim, not a fact. It sets up Section III's question: if this is all "just" prediction, what do we even mean by "AI"?
+Section II landing. Let the cake build itself while you say the first sentence: it is Yann LeCun's picture from NIPS 2016, and students remember it. The point is the bits. Self-supervised prediction gets millions of bits of feedback per example, because every pixel or word is something to predict; a label gives you a handful; a reward gives you a few bits per whole attempt. So the bulk of what any learner knows has to come from prediction, and reinforcement can only be the cherry. Connect it to the bandwidth chart from a few slides back: millions of bits in, and the learning has to be powered by that flood, not by the trickle of rewards. Compress the whole section to one sentence: self-supervised prediction builds the world model, reinforcement fine-tunes it on top — and that two-stage recipe is how you train a frontier LLM and, plausibly, how the cortex works too. This is the boldest claim of the section, so state it as a claim, not a fact. It sets up Section III's question: if this is all "just" prediction, what do we even mean by "AI"?
 :::
 
 ---
@@ -749,12 +775,16 @@ This is the "AI effect" and the emotional centre of the section. The pattern: ch
 - A floor, not a ceiling
 :::
 ::: {.column width="40%"}
-[![](images/turing.jpg){width="78%" style="border-radius:10px;"}](https://en.wikipedia.org/wiki/Alan_Turing){target="_blank" rel="noopener"}
+<a href="https://en.wikipedia.org/wiki/Alan_Turing" target="_blank" rel="noopener" style="text-decoration:none;"><img src="images/turing.jpg" alt="Alan Turing" style="height:150px;border-radius:10px;display:block;margin:0 auto;"/></a>
+
+<div data-anim="turing" role="img" aria-label="Turing's own sample dialogue from 1950, typed out: asked for a sonnet on the Forth Bridge, the witness answers 'Count me out on this one. I never could write poetry.' Asked to add 34957 to 70764, it pauses about 30 seconds and answers 105621, which is wrong: the true sum is 105721." style="font-size:0.42em;margin-top:0.6em;min-height:15em;"></div>
 :::
 ::::
 
 ::: {.notes}
 Turing sidestepped "can machines think?" by replacing it with a behavioural test: if you can't tell it from a human in text, it passes. Two honest criticisms: it says nothing about internal states (the Chinese Room objection), and it's cited constantly but almost never actually engineered toward. The verdict to voice: a useful floor for the conversation, never a ceiling — and arguably modern chatbots pass it while being nobody's idea of AGI.
+
+The dialogue typing itself out is Turing's own, from the 1950 paper, word for word. Let it run, then ask the room to check the sum. The answer is wrong by a hundred, and it comes after a thirty-second pause. Turing never comments on the error, so don't claim he planted it; say instead what it shows: to pass, a machine has to imitate being human, slowness and slips included. That is the first bullet's weakness made concrete: the test rewards imitation, not intelligence.
 :::
 
 ---
@@ -768,15 +798,15 @@ Turing sidestepped "can machines think?" by replacing it with a behavioural test
 - Says nothing about *how* — only that it decides well
 :::
 ::: {.column width="46%"}
-<svg viewBox="0 0 270 200" width="100%" style="max-width:350px" font-family="sans-serif">
+<svg data-anim="agent" viewBox="0 0 270 200" width="100%" style="max-width:350px" font-family="sans-serif" role="img" aria-label="The agent loop, animated: a teal percept travels from the environment to the agent, a yellow pulse rises from the utility box into the agent, and an orange action travels from the agent to the environment, round and round.">
   <defs>
     <marker id="ar4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
       <path d="M0,0 L6,3 L0,6 Z" fill="#9aa0aa"/>
     </marker>
   </defs>
-  <rect x="18" y="70" width="86" height="40" rx="8" fill="#2b2f36" stroke="#f0a868" stroke-width="2"/>
+  <rect data-k="agent" x="18" y="70" width="86" height="40" rx="8" fill="#2b2f36" stroke="#f0a868" stroke-width="2"/>
   <text x="61" y="95" fill="#f0a868" font-size="12" text-anchor="middle">Agent</text>
-  <rect x="166" y="70" width="90" height="40" rx="8" fill="#2b2f36" stroke="#b9bdc6"/>
+  <rect data-k="env" x="166" y="70" width="90" height="40" rx="8" fill="#2b2f36" stroke="#b9bdc6"/>
   <text x="211" y="95" fill="#e6e6e9" font-size="11" text-anchor="middle">Environment</text>
   <path d="M104,82 C135,72 138,72 164,80" fill="none" stroke="#9aa0aa" stroke-width="1.6" marker-end="url(#ar4)"/>
   <text x="134" y="66" fill="#b9bdc6" font-size="10" text-anchor="middle">action</text>
@@ -787,12 +817,13 @@ Turing sidestepped "can machines think?" by replacing it with a behavioural test
   <text x="61" y="177" fill="#e0b062" font-size="8" text-anchor="middle">performance measure</text>
   <line x1="61" y1="150" x2="61" y2="112" stroke="#9aa0aa" stroke-width="1.5" marker-end="url(#ar4)"/>
   <text x="128" y="170" fill="#b9bdc6" font-size="9">what it maximizes</text>
+  <g data-k="pulses"></g>
 </svg>
 :::
 ::::
 
 ::: {.notes}
-The definition most working engineers actually use — it's the frame of the Russell & Norvig textbook nearly everyone in AI trained on. An agent perceives an environment and acts to maximize an expected performance measure. Its strength is that it's operational and buildable; its silence is deliberate — it says nothing about consciousness or "how," only that the agent decides well. Contrast with Turing: behaviour-plus-goals rather than behavior-mimics-human.
+The definition most working engineers actually use — it's the frame of the Russell & Norvig textbook nearly everyone in AI trained on. An agent perceives an environment and acts to maximize an expected performance measure. Its strength is that it's operational and buildable; its silence is deliberate — it says nothing about consciousness or "how," only that the agent decides well. Contrast with Turing: behaviour-plus-goals rather than behavior-mimics-human. Trace one lap of the loop with your hand: a percept comes in, the agent checks it against what it is trying to maximize, it acts, the world changes, and round again. Every system in this talk, from the thermostat to the chatbot, is some version of that circle; what differs is what's inside the orange box and who wrote the yellow one. Keep that second half in mind, because who writes the performance measure is the alignment question at the end.
 :::
 
 ---
@@ -819,6 +850,8 @@ Chollet is the counterweight to Sutton, and the definition closest to my own spi
 
 ## One Definition of Knowledge
 
+:::: {.columns}
+::: {.column style="width:44%; font-size:0.86em;"}
 - **Data** — raw, uncompressed
 - **Compression** — redundancy found
 - **Abstraction** — the reusable structure it yields
@@ -826,9 +859,16 @@ Chollet is the counterweight to Sutton, and the definition closest to my own spi
 - **Knowledge** — abstraction that keeps passing
 
 Process **data** to generate **knowledge**
+:::
+::: {.column width="56%"}
+<svg data-anim="knowfit" viewBox="0 0 320 208" width="100%" style="max-width:460px;display:block;margin:0 auto;" font-family="sans-serif" role="img" aria-label="Memorise against compress. Nine data points appear. An orange curve passes through every one of them, wiggling; a teal parabola, three numbers, passes near them. Six new points, never seen, appear: the wiggly curve misses them badly, especially at the edges, while the parabola stays close. The error on the new points is shown for each, and the memorising curve fades."></svg>
+:::
+::::
 
 ::: {.notes}
 Walk the pipeline slowly, it's the backbone of the section: raw data, compress out the redundancy, the reusable structure that survives is abstraction, the test is prediction on unseen data, and knowledge is abstraction that keeps passing that test. The key idea, and it echoes Friston: to know something is to compress it well enough to predict. Knowledge is compression that predicts.
+
+The chart is the list, run as an experiment; its captions step through the same words as the bullets. Nine data points. The orange curve memorises: it passes through every point exactly, zero training error, and it stores nothing shorter than the data itself. The teal parabola compresses: three numbers, and it misses every point a little. Then six points neither has seen. The memoriser swings wildly at the edges and misses badly; the parabola keeps passing. That is overfitting, and for many of the students it will be the first time they've seen why a perfect fit can be the wrong answer. Land it as Chollet's line from the last slide, in a picture: memorise well, adapt poorly.
 :::
 
 ---
@@ -1196,13 +1236,20 @@ Bridge out from Rashomon: if rival tribes can fit the same data about equally we
 
 ## The Frontier Borrows From All Five
 
+:::: {.columns}
+::: {.column style="width:50%; font-size:0.86em;"}
 - No production system is one tribe
 - LLMs: connectionist core, Bayesian uncertainty, symbolic tools, RL tuning
 - Domingos' provocation: one master algorithm?
 - Which synthesis will *your* work advance?
+:::
+::: {.column width="50%"}
+<svg data-anim="tribes" viewBox="-28 0 368 228" width="100%" style="max-width:470px;display:block;margin:0 auto;" font-family="sans-serif" role="img" aria-label="The five tribes join an LLM one by one, each adding its colour to a ring around it: Connectionists, the core deep network; Bayesians, uncertainty and sampling; Symbolists, tools, code and logic; Analogizers, embeddings and retrieval; Evolutionaries, search over programs."></svg>
+:::
+::::
 
 ::: {.notes}
-Section V landing, and the first direct address to the doctoral candidates. No real production system is a single tribe — a modern LLM is a connectionist core with Bayesian uncertainty, symbolic tool use bolted on, and RL for tuning. Domingos' provocation: is there one "master algorithm" that unifies all five? I don't claim there is. End on the question aimed straight at the room — which synthesis will your thesis push forward? Let it sit before the section break.
+Section V landing, and the first direct address to the doctoral candidates. No real production system is a single tribe — a modern LLM is a connectionist core with Bayesian uncertainty, symbolic tool use bolted on, and RL for tuning. Let the diagram assemble, one tribe per beat, and name each contribution as it lands: the network is the core; sampling from a probability distribution is Bayesian; calling a calculator or running code is the symbolists' revenge; embeddings and retrieval are pure analogizer, nearest neighbours in a learned space; and evolutionary search is back, in systems that evolve programs and let a model propose the mutations. Hedge the last one as the newest and least settled. RL is not one of Domingos' five; if someone asks, it sits in the loop on top of all of them. Domingos' provocation: is there one "master algorithm" that unifies all five? I don't claim there is. End on the question aimed straight at the room — which synthesis will your thesis push forward? Let it sit before the section break.
 :::
 
 ---
@@ -1422,25 +1469,41 @@ The formula line is the last slide in one row: seeing weights each season by the
 
 ## Generality, Efficiency, Reasoning
 
+:::: {.columns}
+::: {.column style="width:44%; font-size:0.9em;"}
 - **Generality** — competence transfers to the untrained
 - **Sample Efficiency** — human-like, from few examples
 - **Robust Reasoning** — multi-step, causal, self-correcting
+:::
+::: {.column width="56%"}
+<svg data-anim="efficiency" viewBox="0 0 320 194" width="100%" style="max-width:460px;display:block;margin:0 auto;" font-family="sans-serif" role="img" aria-label="Illustrative learning curves on a log scale of examples seen, from 1 to a million. A child's accuracy on a new concept shoots up within a handful of examples; a model's rises only after thousands, a gap of thousands of times more examples."></svg>
+<div style="font-size:0.3em;opacity:.55;line-height:1.3;text-align:center;margin-top:0.2em;">Illustrative curves, not a measurement: the shape of the gap, not its exact size</div>
+:::
+::::
 
 ::: {.notes}
-First three requirements. Generality means competence transfers to tasks it was never trained on — the opposite of the brittleness in Section VI. Sample efficiency is the spine's yardstick again: human-like learning from a handful of examples, not millions. Robust reasoning is multi-step, causal, and self-correcting — the System 2 the models still lack. Point out each one is a direct answer to a gap named earlier; this isn't a wish-list from nowhere.
+First three requirements. Generality means competence transfers to tasks it was never trained on — the opposite of the brittleness in Section VI. Sample efficiency is the spine's yardstick again: human-like learning from a handful of examples, not millions. The chart makes it physical: the counter runs up through the powers of ten, and the child's curve is done before the model's has started. Say twice that the curves are illustrative; the exact multiple depends on the task and is argued over, and pretrained models narrow it a lot on familiar ground. The log scale is the thing to point at: each tick is ten times more data, so the horizontal gap is not a little worse, it is thousands of times worse. Robust reasoning is multi-step, causal, and self-correcting — the System 2 the models still lack. Point out each one is a direct answer to a gap named earlier; this isn't a wish-list from nowhere.
 :::
 
 ---
 
 ## Memory, Grounding, Aligned Autonomy
 
+:::: {.columns}
+::: {.column style="width:46%; font-size:0.86em;"}
 - **Persistent Memory** — no catastrophic forgetting
 - **Grounded World Models** — causal, ideally embodied
 - **Autonomy + Alignment** — open-ended yet controllable
 - The last is a constraint — and the highest-stakes one
+:::
+::: {.column width="54%"}
+<svg data-anim="forgetting" viewBox="0 0 320 194" width="100%" style="max-width:460px;display:block;margin:0 auto;" font-family="sans-serif" role="img" aria-label="Catastrophic forgetting, illustrated. A network trained on task A climbs to high accuracy. Training then switches to task B only: accuracy on B climbs, and accuracy on A collapses towards chance. A dashed line shows what we want instead: A staying high."></svg>
+<div style="font-size:0.3em;opacity:.55;line-height:1.3;text-align:center;margin-top:0.2em;">Catastrophic forgetting: new learning overwrites the old (illustrative)</div>
+:::
+::::
 
 ::: {.notes}
-The remaining three, and slow down on the last. Persistent memory means no catastrophic forgetting — the missing piece from "The LLM." Grounded world models means causal, ideally embodied understanding, which sets up Section VIII. Then the crucial asymmetry: alignment isn't another capability, it's a constraint on all the others — we want open-ended autonomy that stays controllable. It's the only item where getting it wrong is catastrophic rather than merely disappointing, which is why it carries the most weight. Cash in the hook from *Reality Gets a Vote*: the model that rewrote the tests did exactly what it was rewarded for, not what we meant. That is alignment failure in miniature. Now give that model autonomy and a harder-to-check goal, and you have the problem.
+The remaining three, and slow down on the last. Persistent memory means no catastrophic forgetting — the missing piece from "The LLM." The chart shows what that phrase means, and most students will not have seen it: train a network on task A and it gets good; train the same weights on task B alone and B climbs while A collapses. The same weights hold both skills, so the gradient for B quietly overwrites A. You learned to ride a bike and then to swim, and you can still ride; that dashed line is what brains do and networks don't, without tricks like replaying old data. It is also why today's models are trained once and frozen, the crystal from the System 1 slide. Grounded world models means causal, ideally embodied understanding, which sets up Section VIII. Then the crucial asymmetry: alignment isn't another capability, it's a constraint on all the others — we want open-ended autonomy that stays controllable. It's the only item where getting it wrong is catastrophic rather than merely disappointing, which is why it carries the most weight. Cash in the hook from *Reality Gets a Vote*: the model that rewrote the tests did exactly what it was rewarded for, not what we meant. That is alignment failure in miniature. Now give that model autonomy and a harder-to-check goal, and you have the problem.
 :::
 
 ---
@@ -1495,24 +1558,7 @@ Handle with humility — say out loud that this is outside my expertise, because
 - The open gaps — reasoning, memory, grounding, alignment — are the agenda
 
 ::: {.notes}
-The recap — tie the spine threads together one last time so they leave with them. "AI" is ambiguous and today means LLMs; minds run on prediction, from octopus to cortex to transformer; human intelligence is the ML task list written first in biology. Then land the fourth bullet as the handoff: the open gaps aren't failures of the field, they're the research agenda — reasoning, memory, grounding, alignment. Slow down; this is the last content slide — let the fourth bullet be the closing line, then click to the Acknowledgements, and open the floor on the Thank You slide after it.
-:::
-
----
-
-## Acknowledgements
-
-- **Leonardo Donando**
-- **Jonathan Florez Giraldo**
-- **Alex Kuznetsov**
-- **Delany Adom**
-- **Andrei Alain González Galeano**
-- **Pedro Domingos** — for *The Master Algorithm* and the five tribes
-
-*With gratitude for their contributions.*
-
-::: {.notes}
-This comes after Key Takeaways, as the talk closes: thank the five contributors by name and say a warm sentence about what each contributed, then a separate word of thanks to Pedro Domingos, whose *The Master Algorithm* gave the talk its five tribes; then click to Thank You for the room and the questions. Keep it brief and heartfelt — a moment of gratitude, not a list to rush through. Double-check the name spellings and pronunciations ahead of time.
+The recap — tie the spine threads together one last time so they leave with them. "AI" is ambiguous and today means LLMs; minds run on prediction, from octopus to cortex to transformer; human intelligence is the ML task list written first in biology. Then land the fourth bullet as the handoff: the open gaps aren't failures of the field, they're the research agenda — reasoning, memory, grounding, alignment. Slow down; this is the last content slide — let the fourth bullet be the closing line, then click to Thank You and open the floor.
 :::
 
 ---
@@ -1527,7 +1573,7 @@ This comes after Key Takeaways, as the talk closes: thank the five contributors 
 [project-delphi.github.io/ai-past-present-future-talk](https://project-delphi.github.io/ai-past-present-future-talk/){style="font-size:0.4em;opacity:0.55;"}
 
 ::: {.notes}
-This is where you thank the room and open the floor — the contributors were thanked on the slide before; the Discussion slide at the very end is a fallback, not a second ending. Say thank you plainly — to the hosts, to the committee, and to the room for staying with a long argument — then ask for questions and wait; count to ten in silence if you have to, the first question is always the slowest. Leave this slide up through the questions: the QR and the short link are there so anyone can find the deck, the references and the image credits afterwards. Read the link out once — "tinyurl dot com slash AI dash past" — for anyone without a camera handy. If the questions dry up early, jump to the Discussion slide for its prompt.
+This is where you thank the room and open the floor; the Discussion slide at the very end is a fallback, not a second ending. Say thank you plainly — to the hosts, to the committee, and to the room for staying with a long argument — then ask for questions and wait; count to ten in silence if you have to, the first question is always the slowest. Leave this slide up through the questions: the QR and the short link are there so anyone can find the deck, the references and the image credits afterwards. Read the link out once — "tinyurl dot com slash AI dash past" — for anyone without a camera handy. If the questions dry up early, jump to the Discussion slide for its prompt.
 :::
 
 ---
@@ -1618,6 +1664,7 @@ This is where you thank the room and open the floor — the contributors were th
 - T. Bayes — public domain (attribution disputed)
 - Soviet flag — public domain
 - 3D visuals — three.js (mrdoob and contributors), MIT
+- Voice-assistant animation (“Let’s Ask the Machine”) — made for this talk, no rights claimed
 - QR codes (tinyurl.com/AI-past, link to these slides) — generated with segno, no rights claimed
 - Early human migrations map — Dbachmann, CC BY-SA 4.0
 - Acheulean handaxe (Saint-Acheul) — Didier Descouens, CC BY-SA 4.0
