@@ -4,18 +4,19 @@ Needs Pillow and the macOS system fonts:  python3 scripts/make_ask_gif.py images
 import math, random, sys
 from PIL import Image, ImageDraw, ImageFont
 
-W, H, SS = 520, 380, 2          # output size; render at 2x and downsample for smooth edges
+W, H, SS = 520, 420, 2          # output size; render at 2x and downsample for smooth edges
 BG = (28, 28, 28); FG = (227, 230, 236); DIM = (139, 145, 154); ORANGE = (240, 168, 104); TEAL = (99, 179, 166)
 CHIP = [(43, 52, 64), (58, 47, 40)]
 FONT = "/System/Library/Fonts/Helvetica.ttc"
 f_head = ImageFont.truetype(FONT, 15 * SS, index=1)
-f_txt = ImageFont.truetype(FONT, 15 * SS)
+f_txt = ImageFont.truetype(FONT, 13 * SS)
 f_tok = ImageFont.truetype(FONT, 16 * SS)
 f_small = ImageFont.truetype(FONT, 12 * SS)
 
-PROMPT = ("Hola IA, ¿quién eres? Dame una bienvenida de 10 segundos, pero finge que eres "
-          "una supercomputadora de los años 60… ¿Cuál es el significado de la vida? "
-          "¿Dónde estamos? ¿Cómo es el clima hoy?").split(" ")
+PROMPT = ("Hola IA, ¿quién eres? Estamos empezando una charla aquí, sobre la arquitectura de la inteligencia: "
+          "pasado, presente y futuro. Dame una bienvenida de 10 segundos a la sala, pero finge que eres una "
+          "supercomputadora de los años 60 dándote cuenta de que te acaban de reemplazar. Responde divertido, "
+          "por favor. ¿Y cuál es el significado de la vida? ¿Dónde estamos? ¿Cómo es el clima hoy?").split(" ")
 TOKENS = ["Bip", ".", " B", "up", ".", " ¡", "Sal", "udos", ",", " hum", "anos", "!", " Soy", " una", " super",
           "comput", "adora", " de", " 19", "62", ":", " ocu", "po", " una", " sala", " entera", " y", " acaban",
           " de", " reem", "plaz", "arme", " por", " un", " teléfono", ".", " ¿", "El", " sentido", " de", " la",
@@ -70,8 +71,8 @@ def transcript(d, nwords, dim=False):
     d.text((24 * SS, 66 * SS), "YOU", font=f_small, fill=DIM)
     lines = wrap_words(d, PROMPT[:nwords], f_txt, (W - 48) * SS)
     for i, ln in enumerate(lines):
-        d.text((24 * SS, (84 + i * 20) * SS), ln, font=f_txt, fill=DIM if dim else FG)
-    return 84 + len(lines) * 20
+        d.text((24 * SS, (84 + i * 17) * SS), ln, font=f_txt, fill=DIM if dim else FG)
+    return 84 + len(lines) * 17
 
 
 def tokens(d, ntok, y0, cur=True):
