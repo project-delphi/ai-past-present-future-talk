@@ -4911,7 +4911,7 @@ window.QuartoSupport = function () {
       group.add(o); group.add(trail);
       cents.push({ mesh: o, trail: trail, hist: [], pos: [0, 0, 0], tgt: [0, 0, 0], col: new THREE.Color(palette[j]) });
     }
-    var assign = [], pop = data.map(function () { return 0; }), phase = 0, last = 0, STEP = 0.6;
+    var assign = [], pop = data.map(function () { return 0; }), phase = 0, last = 0, STEP = 0.69, TURNS = 5;   // 15% slower than 0.6; 5 assign+update rounds
     function init() {
       var used = [];
       for (j = 0; j < 3; j++) {
@@ -4940,9 +4940,9 @@ window.QuartoSupport = function () {
     init();
     return {
       update: function (t, dt) {
-        if (t - last > STEP) { last = t; if (phase >= 9) { init(); } else { step(); } }
+        if (t - last > STEP) { last = t; if (phase >= 2 * TURNS) { init(); } else { step(); } }
         cents.forEach(function (c) {
-          for (var k = 0; k < 3; k++) c.pos[k] += (c.tgt[k] - c.pos[k]) * Math.min(1, dt * 9);
+          for (var k = 0; k < 3; k++) c.pos[k] += (c.tgt[k] - c.pos[k]) * Math.min(1, dt * 7.8);
           c.mesh.position.set(c.pos[0], c.pos[1], c.pos[2]); c.mesh.rotation.y += dt * 1.5;
           var a = c.trail.geometry.attributes.position, h0 = Math.max(0, c.hist.length - 15), q;
           for (q = h0; q < c.hist.length; q++) a.setXYZ(q - h0, c.hist[q][0], c.hist[q][1], c.hist[q][2]);
@@ -4954,7 +4954,7 @@ window.QuartoSupport = function () {
           spokePos[o] = p[0]; spokePos[o + 1] = p[1]; spokePos[o + 2] = p[2]; spokePos[o + 3] = e[0]; spokePos[o + 4] = e[1]; spokePos[o + 5] = e[2];
           if (cc) { spokeCol[o] = spokeCol[o + 3] = cc.r; spokeCol[o + 1] = spokeCol[o + 4] = cc.g; spokeCol[o + 2] = spokeCol[o + 5] = cc.b; }
         });
-        pts.forEach(function (m, k) { pop[k] = Math.max(0, pop[k] - dt * 3); m.scale.setScalar(1 + 1.2 * pop[k]); });
+        pts.forEach(function (m, k) { pop[k] = Math.max(0, pop[k] - dt * 2.6); m.scale.setScalar(1 + 1.2 * pop[k]); });
         sg.attributes.position.needsUpdate = true; sg.attributes.color.needsUpdate = true;
         group.rotation.y = t * 0.5;
         orbit(scene, camera, 3.3 - 0.3 * Math.sin(t * 0.6), 0, 0.2 + 0.15 * Math.sin(t * 0.45), 0);
