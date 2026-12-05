@@ -1,7 +1,7 @@
 ---
 title: "The Architecture of Intelligence"
 subtitle: "Past, Present & Future of AI"
-author: "Ravi Kalia, PhD"
+author: "[Ravi Kalia, PhD](https://www.linkedin.com/in/ravi-kalia-phd/){target=\"_blank\" rel=\"noopener\"}"
 date: "August 3, 2026"
 format:
   revealjs:
