@@ -576,20 +576,21 @@ This list is doing double duty — tell the audience to remember it, because in 
 ## Supervised Learning
 
 :::: {.columns}
-::: {.column width="56%"}
-- Every example **comes with the answer**
-- Guess, get **scored**, slide **downhill** on the error
-- The catch: **labels cost humans**, and humans are slow
-- Human parallel: a student with an **answer key**
+::: {.column style="width:50%; font-size:0.8em;"}
+- Every example **comes with the answer**: pairs $(x_i, y_i)$
+- **Model** $p(y \mid x, \theta)$; **MLE** picks the $\theta$ that makes the data **most probable**
+- **Loss** = **NLL** $= -\sum_i \log p(y_i \mid x_i, \theta)$; with Gaussian noise, squared error
+- **Optimise**: slide **downhill**, but there are **many valleys**
+- The catch: **labels cost humans**, a student needs an **answer key**
 :::
-::: {.column width="44%"}
-<canvas class="viz3d" data-scene="descent" role="img" aria-label="Animated 3D error surface with orange balls rolling downhill by gradient descent, leaving trails; a white ring marks the global minimum, so a ball resting elsewhere is stuck in a local valley." style="width:100%;aspect-ratio:5/4;border-radius:8px;background:#1c1c1c;display:block;margin:0 auto;"></canvas>
-<div style="font-size:0.3em;opacity:.55;line-height:1.3;text-align:center;margin-top:0.3em;">Height is error against the labels — each ball is a model racing downhill</div>
+::: {.column width="50%"}
+<div style="width:100%;"><canvas class="viz3d" data-scene="descent" role="img" aria-label="Five-step animation. Sixteen labelled data points appear on a panel; an orange sine curve with a noise band sweeps through possible frequencies and phases, with residual bars and a running negative-log-likelihood readout; the panel docks to the corner and a 3D loss surface over frequency and phase rises from a flat plane; six coloured balls roll downhill by gradient descent, each drawing its own curve on the panel; two settle in the white ring marking the global minimum and fit the data, the others stall in local valleys with the wrong frequency." style="width:100%;aspect-ratio:1/1;border-radius:8px;background:#1c1c1c;display:block;margin:0 auto;"></canvas></div>
+<div style="font-size:0.3em;opacity:.55;line-height:1.3;text-align:center;margin-top:0.3em;">Data, model, likelihood, loss, descent: each ball is a model θ = (ω, φ) rolling down the NLL</div>
 :::
 ::::
 
 ::: {.notes}
-The most intuitive paradigm, so move briskly — and let the scene do the talking: eight models released at random, all racing downhill at once. Every training example comes with its correct answer; the model adjusts to shrink the error. The 3D surface is the learning step itself: height is error, each ball is a model, and gradient descent just keeps rolling downhill — the starts are scattered and the surface is bumpy, so balls can settle in different valleys — that is the local-minimum caveat. The white ring marks the true lowest point; any ball resting somewhere else is visibly stuck. Don't promise a particular outcome; whatever you see, say it depends on where you start. Tie it back to supervision: the height is the error against the labels, which is why labels are the bottleneck. The bottleneck is the real teaching point — labels are expensive, they need humans — and that cost is exactly why the field pivoted to the next slide, self-supervision.
+This slide now carries the whole recipe of supervised learning in one chain, and the animation walks it in step with you: data, model, likelihood, loss, optimiser. Let the captions pace you; the first full pass takes about fourteen seconds. Step one: every x comes with its answer y. Step two, the move most people skip: before any loss function there is a probability model. Here it is "y is a sine wave in x, plus Gaussian noise", with two knobs, frequency and phase. Step three: maximum likelihood scores every setting of the knobs by how probable it makes the data we actually saw. Point at the residual bars and the readout falling and rising as the curve sweeps. Step four is the line to land: take minus the log and the likelihood becomes a loss. With Gaussian noise the NLL is just squared error, so squared error was never arbitrary; it is MLE in disguise. Cross-entropy for classifiers is the same story with a different noise model. Watch the surface rise out of the flat plane: every point on it is one model, its height is how badly it explains the data. Step five: gradient descent. Six balls, six starts, each drawing its own curve on the panel. Two find the white ring, the global minimum, and their curves thread the data. The rest stall in local valleys, wrong frequency, curves that clearly miss. Same data, same loss, same algorithm; only the starting point differed. Hedge honestly if asked: the starts are chosen to show both outcomes, but every path is a real descent on the real NLL. Then the bottleneck: none of this works without the y's, and labels cost humans. That cost is why the field pivoted to the next slide, self-supervision.
 :::
 
 ---
